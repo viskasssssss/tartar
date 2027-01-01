@@ -1,0 +1,29 @@
+[package]
+name = "tartar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20"
+bevy_egui = "0.43"
+egui_tiles = "0.17.0"
+transform-gizmo-egui = "0.11"
+mint = "0.5"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release-fast]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
